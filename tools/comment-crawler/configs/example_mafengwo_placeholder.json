@@ -1,0 +1,59 @@
+{
+  "mode": "json_api",
+  "api": {
+    "method": "GET",
+    "start_urls": [
+      "PUT_MAFENGWO_COMMENT_API_URL_HERE"
+    ],
+    "params": {
+      "offset": 0,
+      "limit": 20,
+      "bizId": "PUT_TARGET_ID"
+    },
+    "data": {}
+  },
+  "request": {
+    "headers": {
+      "Referer": "PUT_PAGE_URL_HERE"
+    },
+    "cookies": {},
+    "proxies": null,
+    "timeout_seconds": 20,
+    "verify_tls": true,
+    "delay": {
+      "min_seconds": 0.6,
+      "max_seconds": 1.5
+    },
+    "retry": {
+      "max_retries": 3,
+      "backoff_seconds": 1.2
+    }
+  },
+  "pagination": {
+    "type": "offset",
+    "start_page": 1,
+    "offset_param": "offset",
+    "limit_param": "limit",
+    "limit_value": 20
+  },
+  "extract": {
+    "list_path": "PUT_JSON_LIST_PATH",
+    "fields": {
+      "username": "PUT_USERNAME_PATH",
+      "content": "PUT_CONTENT_PATH",
+      "publish_time": "PUT_TIME_PATH",
+      "like_count": "PUT_LIKE_PATH",
+      "rating": "PUT_RATING_PATH",
+      "comment_id": "PUT_ID_PATH"
+    },
+    "comment_url_template": "PUT_COMMENT_URL_TEMPLATE_WITH_{comment_id}"
+  },
+  "limits": {
+    "max_pages": 50,
+    "max_items": 3000
+  },
+  "output": {
+    "excel_path": "mafengwo_comments.xlsx"
+  }
+}
+

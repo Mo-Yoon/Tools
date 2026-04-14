@@ -1,0 +1,59 @@
+{
+  "mode": "json_api",
+  "api": {
+    "method": "GET",
+    "start_urls": [
+      "https://example.com/api/comments"
+    ],
+    "params": {
+      "biz_id": "REPLACE_ME"
+    },
+    "data": {}
+  },
+  "request": {
+    "headers": {
+      "Accept": "application/json, text/plain, */*"
+    },
+    "cookies": {},
+    "proxies": null,
+    "timeout_seconds": 20,
+    "verify_tls": true,
+    "delay": {
+      "min_seconds": 0.4,
+      "max_seconds": 1.2
+    },
+    "retry": {
+      "max_retries": 3,
+      "backoff_seconds": 1.0
+    }
+  },
+  "pagination": {
+    "type": "page",
+    "start_page": 1,
+    "page_param": "page"
+  },
+  "extract": {
+    "list_path": "data.items",
+    "fields": {
+      "username": "user.name",
+      "content": "content",
+      "publish_time": "created_at",
+      "like_count": "like_count",
+      "rating": "rating",
+      "comment_id": "id"
+    },
+    "comment_url_template": "https://example.com/comment/{comment_id}"
+  },
+  "dedup_key_fields": [
+    "comment_id",
+    "content"
+  ],
+  "limits": {
+    "max_pages": 50,
+    "max_items": 2000
+  },
+  "output": {
+    "excel_path": "comments.xlsx"
+  }
+}
+

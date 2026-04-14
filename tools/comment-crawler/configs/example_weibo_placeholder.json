@@ -1,0 +1,58 @@
+{
+  "mode": "json_api",
+  "api": {
+    "method": "GET",
+    "start_urls": [
+      "PUT_WEIBO_COMMENT_API_URL_HERE"
+    ],
+    "params": {
+      "id": "PUT_MBLOG_ID",
+      "max_id": ""
+    },
+    "data": {}
+  },
+  "request": {
+    "headers": {
+      "Referer": "PUT_WEIBO_PAGE_URL_HERE"
+    },
+    "cookies": {
+      "SUB": "PUT_YOUR_OWN_COOKIE_IF_AUTHORIZED"
+    },
+    "proxies": null,
+    "timeout_seconds": 20,
+    "verify_tls": true,
+    "delay": {
+      "min_seconds": 0.8,
+      "max_seconds": 2.0
+    },
+    "retry": {
+      "max_retries": 2,
+      "backoff_seconds": 2.0
+    }
+  },
+  "pagination": {
+    "type": "cursor",
+    "cursor_param": "max_id",
+    "next_cursor_path": "data.max_id"
+  },
+  "extract": {
+    "list_path": "data.data",
+    "fields": {
+      "username": "user.screen_name",
+      "content": "text",
+      "publish_time": "created_at",
+      "like_count": "like_counts",
+      "rating": "",
+      "comment_id": "id"
+    },
+    "comment_url_template": "https://weibo.com/comment/{comment_id}"
+  },
+  "limits": {
+    "max_pages": 20,
+    "max_items": 1000
+  },
+  "output": {
+    "excel_path": "weibo_comments.xlsx"
+  }
+}
+
